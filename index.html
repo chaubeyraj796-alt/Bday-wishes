@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Special Surprise For Aarohi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@500;700&display=swap">
+<style>
+:root{--bg:#fff3f7;--pk:#f7a6c0;--rose:#e5668f;--gold:#d99a86;--ink:#6b2c47;--soft:#9a6179}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:radial-gradient(circle at 15% 0,#ffd6e5 0,transparent 45%),radial-gradient(circle at 90% 100%,#ffe4d8 0,transparent 45%),var(--bg);color:var(--ink);font:500 16px/1.5 Quicksand,system-ui,sans-serif;overflow-x:hidden;padding:calc(16px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.2}
+h1{font-size:32px;font-style:italic;color:var(--rose)}h2{font-size:25px;margin:6px 0}
+#app{width:min(440px,100%);margin:0 auto;text-align:center;animation:in .6s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.card{background:#fffffff0;border:2px solid #f8c9d9;border-radius:22px;padding:20px 16px;box-shadow:0 10px 30px #e5668f22;margin:14px 0}
+.sub{color:var(--soft);font-size:15px}
+.btn{border:0;background:linear-gradient(135deg,#f58bb0,#e5668f);color:#fff;padding:13px 26px;border-radius:30px;font:700 16px Quicksand,sans-serif;margin-top:14px;cursor:pointer;box-shadow:0 6px 16px #e5668f55}
+.btn:active{transform:scale(.96)}
+#mb{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:20;border:2px solid #f8c9d9;background:#fff;color:var(--ink);border-radius:20px;padding:6px 12px;font:700 13px Quicksand,sans-serif}
+.top{font-weight:700;font-size:14px;color:var(--soft);margin:30px 0 6px}
+.bar{height:10px;background:#fbd9e5;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f7a6c0,#e5668f);border-radius:6px;transition:width .8s}
+.box{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.cnt{font-weight:700;color:var(--rose)}
+.fld{position:relative;width:100%;height:250px;overflow:hidden;border-radius:16px;background:#fff8fb;border:2px dashed #f8c9d9}
+.fl{position:absolute;bottom:-50px;border:0;background:none;font-size:44px;animation:rise 5s linear forwards}
+@keyframes rise{to{bottom:calc(100% + 10px)}}
+.grid{display:grid;gap:10px;width:100%}.row{display:flex;gap:8px;justify-content:center}
+.tile{aspect-ratio:1;min-width:52px;border:2px solid #f8c9d9;background:#fff;border-radius:14px;font:700 28px Quicksand,sans-serif;color:var(--ink);cursor:pointer}
+.tile.pop{animation:pop .4s;background:#ffe8f0}.tile.sel{background:var(--pk);color:#fff}
+@keyframes pop{50%{transform:scale(1.25)}}
+.bad{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.gift{font-size:92px;background:none;border:0}.wob{animation:wob .4s}@keyframes wob{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.cdl{width:38px;height:72px;background:none;border:0;position:relative;cursor:pointer}
+.cdl s{position:absolute;left:12px;bottom:0;width:14px;height:48px;border-radius:3px;background:repeating-linear-gradient(135deg,#fff 0 6px,#f7a6c0 6px 12px)}
+.cdl:before{content:"";position:absolute;left:14px;top:2px;width:10px;height:18px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#ffd36e;box-shadow:0 0 16px 7px #ffd36e99;animation:fk .5s alternate infinite}
+.cdl.off:before{opacity:0;animation:none}@keyframes fk{to{transform:scale(1.15) rotate(5deg)}}
+.big{font-size:84px;line-height:1.1;display:inline-block}
+.a1{animation:b1 1s ease-in-out infinite alternate}.a2{animation:b2 3s linear infinite}.a3{animation:b3 1.2s ease-in-out infinite}.a4{animation:b4 2s ease-in-out infinite alternate}.a5{animation:b5 1.4s ease-in-out infinite}
+@keyframes b1{to{transform:translateY(-14px)}}@keyframes b2{to{transform:rotate(360deg)}}@keyframes b3{50%{transform:scale(1.2)}}@keyframes b4{to{transform:translateX(18px) rotate(10deg)}}@keyframes b5{30%{transform:rotate(-10deg)}60%{transform:rotate(10deg)}}
+.env{position:relative;width:260px;height:170px;background:#f9b9cf;border-radius:8px;margin:34px auto 10px;box-shadow:0 14px 30px #e5668f44;perspective:700px}
+.env .lt{position:absolute;left:12px;right:12px;top:10px;height:140px;background:#fff;border-radius:6px;transition:transform .9s .5s;display:flex;align-items:center;justify-content:center;font-size:40px}
+.env .pk{position:absolute;inset:0;background:#f7a6c0;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-radius:8px}
+.env .flap{position:absolute;inset:0;background:#f48fb1;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .8s;z-index:3}
+.env .seal{position:absolute;left:50%;top:50%;margin:-24px 0 0 -24px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:26px;z-index:4;box-shadow:0 0 0 6px #fff6,0 0 22px 8px #ff7fa8aa;animation:b3 1.4s infinite;cursor:pointer}
+.env.open .flap{transform:rotateX(180deg);z-index:1}.env.open .lt{transform:translateY(-72px)}.env.open .seal{display:none}
+.bq{font-size:30px;letter-spacing:4px}.bq b{display:block;font-size:100px;font-weight:400;animation:b4 3s ease-in-out infinite alternate}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fr{border:3px solid transparent;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f7a6c0,#f8d3c4,#e5668f) border-box;padding:6px;position:relative;opacity:0;animation:in .9s forwards}
+.fr img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:12px;display:block}.fr p{font-size:12px;margin-top:4px;color:var(--soft)}
+.fr:before{content:"🌸";position:absolute;top:-12px;left:-8px;font-size:22px}
+.ltr{background:#fff;border:2px solid #f8c9d9;border-radius:16px;padding:18px;text-align:left;font-size:15px;line-height:1.75;margin-top:14px;animation:in .8s}
+.pt{position:fixed;top:-30px;pointer-events:none;z-index:1;animation:dr linear forwards;opacity:.8}
+@keyframes dr{to{transform:translate(var(--dx),110vh) rotate(360deg)}}
+.cf{position:fixed;pointer-events:none;font-size:24px;z-index:9;animation:fall 2.3s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(300deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<button id="mb">🎵 Music: OFF</button>
+<main id="app"></main>
+<script>
+/* ===== EDIT HERE ===== */
+var CFG={
+ name:"Aarohi", from:"Raj",
+ /* Add her photos like {src:"photos/1.jpg",cap:"A sweet caption"}; the gallery only appears when this list has photos */
+ photos:[],
+ letter:["Happy Birthday! I hope today is full of cake, laughter and everything you enjoy. Turning 21 is a big milestone, and I wanted to make this day feel a little extra special for you.","I wish you good health, happiness and the confidence to chase every dream you have. May this year bring you great memories, wonderful people and plenty of reasons to smile.","Thank you for being such a kind and genuine person. Keep being yourself, keep shining, and enjoy every moment of your day."]
+};
+/* ===================== */
+var app=document.getElementById("app"),N=CFG.name;
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e}
+function rnd(a){return a.slice().sort(function(){return Math.random()-.5})}
+function shake(e){e.classList.remove("bad");void e.offsetWidth;e.classList.add("bad")}
+function rain(L,n){for(var i=0;i<n;i++){var e=h("div","cf",L[i%L.length]);e.style.left=(10+Math.random()*80)+"vw";e.style.top="55vh";e.style.setProperty("--dx",(Math.random()*280-140)+"px");e.style.setProperty("--dy",(-Math.random()*420-60)+"px");document.body.append(e);setTimeout(function(x){x.remove()},2400,e)}}
+/* soft falling petals/hearts */
+setInterval(function(){var e=h("div","pt",["🌸","🌷","💗","✨","🦋"][Math.floor(Math.random()*5)]);e.style.left=Math.random()*100+"vw";e.style.fontSize=(14+Math.random()*12)+"px";e.style.animationDuration=(8+Math.random()*5)+"s";e.style.setProperty("--dx",(Math.random()*80-40)+"px");document.body.append(e);setTimeout(function(){e.remove()},13500)},1200);
+/* music: original gentle music-box melody (Web Audio) */
+var ac,on=0,mi=0,mt,M=[659,784,880,784,659,587,523,587,659,784,659,587,523,440,523,587],B=[131,196,165,196],mb=document.getElementById("mb");
+function tone(f,t,v,ty,d){var o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
+function step(){if(!on)return;var t=ac.currentTime,f=M[mi%16];tone(f,t,.07,"triangle",1.5);tone(f*2,t,.02,"sine",.8);if(mi%4==0)tone(B[(mi/4)%4|0],t,.05,"sine",2.4);mi++}
+function music(v){if(v&&!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C()}if(ac&&v)ac.resume();on=v;mb.textContent="🎵 Music: "+(v?"ON":"OFF");if(v&&!mt)mt=setInterval(step,480)}
+function first(e){if(e.target.id=="mb")return;document.removeEventListener("pointerdown",first);music(1)}
+document.addEventListener("pointerdown",first);mb.onclick=function(){music(on?0:1)};
+
+/* ===== mini-game helpers ===== */
+function floaters(b,em,n,cb){var f=h("div","fld"),c=h("p","cnt","0 / "+n),k=0;b.append(c,f);
+ (function sp(){if(!f.isConnected||k>=n)return;var e=h("button","fl",em);e.style.left=(4+Math.random()*80)+"%";e.style.animationDuration=(4.5+Math.random()*2)+"s";
+  e.onclick=function(){if(e._d)return;e._d=1;e.remove();c.textContent=(++k)+" / "+n;if(k>=n){f.innerHTML="";cb()}};
+  e.onanimationend=function(){e.remove()};f.append(e);setTimeout(sp,850)})()}
+function tiles(b,n,a,z,cb,cols){var g=h("div","grid"),c=h("p","cnt","0 / "+n),k=0;g.style.gridTemplateColumns="repeat("+(cols||4)+",1fr)";b.append(c,g);
+ for(var i=0;i<n;i++){var e=h("button","tile",a);e.onclick=function(){if(this._d)return;this._d=1;this.textContent=z;this.classList.add("pop");c.textContent=(++k)+" / "+n;if(k==n)cb()};g.append(e)}}
+
+/* ===== the 10 levels ===== */
+var L=[
+{t:"The First Heart",s:"Tap the floating hearts",em:"💗",rn:["💗","💖"],an:"a1",m:N+", you caught the first heart! Every great birthday starts with a little sparkle, and today that sparkle is you.",nx:"Something is about to bloom…",f:function(b,c){floaters(b,"💗",6,c)}},
+{t:"Flower Collection",s:"Tap every bud to make it bloom",em:"🌸",rn:["🌸","🌷"],an:"a2",m:"A whole garden for you, "+N+". May your year bloom as beautifully as these flowers.",nx:"Can you spot what’s hiding?",f:function(b,c){tiles(b,8,"🌱","🌸",c,4)}},
+{t:"Hidden Star",s:"One flower is hiding a star. Find it!",em:"⭐",rn:["⭐","✨"],an:"a3",m:"Found it! Here’s your birthday clue: today is all about you, so relax and enjoy every moment.",nx:"Time to test your memory…",f:function(b,c){var g=h("div","grid"),s=Math.floor(Math.random()*12),m=h("p","cnt","Where is the star?");g.style.gridTemplateColumns="repeat(4,1fr)";
+ for(var i=0;i<12;i++)(function(i){var e=h("button","tile",["🌸","🌷","🌼","🌺"][i%4]);e.onclick=function(){if(i==s){e.textContent="⭐";e.classList.add("pop");m.textContent="Found it! ⭐";c()}else{shake(e);m.textContent="Not here, keep looking"}};g.append(e)})(i);b.append(m,g)}},
+{t:"Memory Match",s:"Match the 4 pairs",em:"🎈",rn:["🎈","🎉"],an:"a4",m:"Great memory, "+N+"! May your year be filled with moments that are easy to remember.",nx:"A mystery is waiting to be opened…",f:function(b,c){var E=rnd(["🎂","🎁","🌷","🎈","🎂","🎁","🌷","🎈"]),g=h("div","grid"),o=[],m=0,lk=0;g.style.gridTemplateColumns="repeat(4,1fr)";
+ E.forEach(function(x){var e=h("button","tile","❔");e.onclick=function(){if(lk||e._d||o.indexOf(e)>-1)return;e.textContent=x;o.push(e);if(o.length==2){lk=1;if(o[0].textContent==o[1].textContent){o[0]._d=o[1]._d=1;o=[];lk=0;if(++m==4)c()}else setTimeout(function(){o[0].textContent=o[1].textContent="❔";o=[];lk=0},700)}};g.append(e)});b.append(h("p","cnt","Tap two cards at a time"),g)}},
+{t:"Magic Gift Box",s:"Tap the gift 3 times to open it",em:"🎁",rn:["🎁","✨"],an:"a5",m:"The wish inside: lots of laughter, good health and plenty of cake for you, "+N+".",nx:"Now for a little brain work…",f:function(b,c){var g=h("button","gift","🎁"),m=h("p","cnt","Tap 3 times"),k=0;g.onclick=function(){if(k>=3)return;k++;g.classList.remove("wob");void g.offsetWidth;g.classList.add("wob");m.textContent=k<3?"Tap "+(3-k)+" more":"Opening…";if(k==3)setTimeout(function(){g.textContent="✨";m.textContent="Your gift is open!";c()},500)};b.append(m,g)}},
+{t:"The Puzzle",s:"Tap two letters to swap them and spell the word. Hint: every birthday needs one 🥳",em:"🧩",rn:["🧩","🎊"],an:"a3",m:"Puzzle solved! May every little problem this year fall into place just as easily.",nx:"Something with wings is coming…",f:function(b,c){var W="PARTY",a,s=-1,r=h("div","row"),bs=[];do{a=rnd(W.split(""))}while(a.join("")==W);
+ function dr(){bs.forEach(function(e,i){e.textContent=a[i];e.classList.toggle("sel",i==s)})}
+ for(var i=0;i<5;i++)(function(i){var e=h("button","tile","");e.onclick=function(){if(a.join("")==W)return;if(s<0)s=i;else if(s==i)s=-1;else{var t=a[i];a[i]=a[s];a[s]=t;s=-1}dr();if(a.join("")==W)c()};bs.push(e);r.append(e)})(i);dr();b.append(r)}},
+{t:"Flying Butterflies",s:"Tap the butterflies",em:"🦋",rn:["🦋","🌸"],an:"a4",m:"Butterflies carry good news, "+N+": may this year bring you new beginnings and happy surprises.",nx:"The sweetest part is next…",f:function(b,c){floaters(b,"🦋",7,c)}},
+{t:"The Cake Moment",s:"Tap each piece to cut the cake",em:"🍰",rn:["🍰","🎂"],an:"a1",m:"Cake time! Today calls for the biggest slice. You’ve absolutely earned it, "+N+".",nx:"Get ready to make a wish…",f:function(b,c){tiles(b,4,"🎂","🍰",c,4)}},
+{t:"Make a Wish",s:"Tap each candle to blow it out",em:"🕯️",rn:["✨","🌟"],an:"a3",m:"Wish made! Keep it close, "+N+", and may it come true.",nx:"One last key to find…",f:function(b,c){var r=h("div","row"),k=0,m=h("p","cnt","Close your eyes, make a wish, then blow 💨");
+ for(var i=0;i<5;i++){var e=h("button","cdl","<s></s>");e.onclick=function(){if(this._d)return;this._d=1;this.classList.add("off");if(++k==5){m.textContent="Wish made ✨";c()}};r.append(e)}b.append(m,r,h("div","big","🎂"))}},
+{t:"The Final Key",s:"Tap the pieces in order, 1 to 6",em:"🗝️",rn:["🌹","💐","🎉","✨"],an:"a5",m:"The final key is yours, "+N+"! The most special part of this adventure is waiting for you…",nx:"One last door to open.",f:function(b,c){var x=1,g=h("div","grid"),m=h("p","cnt","Next: 1");g.style.gridTemplateColumns="repeat(3,1fr)";
+ rnd([1,2,3,4,5,6]).forEach(function(v){var e=h("button","tile",v);e.onclick=function(){if(e._d)return;if(v==x){e._d=1;e.textContent="🔑";e.classList.add("pop");x++;m.textContent=x>6?"The key is complete! 🗝️":"Next: "+x;if(x>6)c()}else shake(e)};g.append(e)});b.append(m,g)}}
+];
+
+function hud(k,done){var d=h("div","");d.innerHTML='<p class="top">Level '+(k+1)+' of 10</p><div class="bar"><i style="width:'+(k*10)+'%"></i></div>';setTimeout(function(){d.querySelector("i").style.width=((done?k+1:k)*10)+"%"},60);return d}
+function play(k){app.innerHTML="";var box=h("div","box"),fired=0,c=h("div","card");
+ c.append(h("h2","",L[k].t),h("p","sub",L[k].s),box);app.append(hud(k),c);
+ L[k].f(box,function(){if(fired)return;fired=1;rain(["🌸","💗","✨"],14);setTimeout(function(){surprise(k)},900)})}
+function surprise(k){app.innerHTML="";var c=h("div","card"),b=h("button","btn","Continue Your Adventure");
+ c.append(h("p","sub","Surprise "+(k+1)+" unlocked"),h("div","big "+L[k].an,L[k].em),h("h2","",L[k].t+" complete!"),h("p","",L[k].m),h("p","sub","<i>"+L[k].nx+"</i>"),b);
+ app.append(hud(k,1),c);rain(L[k].rn,22);b.onclick=function(){k<9?play(k+1):finale()}}
+
+/* ===== opening envelope ===== */
+function intro(){app.innerHTML="";var e=h("div","env",'<div class="lt">💌</div><div class="pk"></div><div class="flap"></div>'),s=h("button","seal","💗");e.append(s);
+ app.append(h("p","sub","For "+N+", from "+CFG.from),h("h1","","A Special Surprise For "+N),e,h("p","sub","Tap the glowing heart to open"));
+ s.onclick=function(){e.classList.add("open");rain(["🌸","💗","✨"],16);setTimeout(welcome,1900)}}
+function welcome(){app.innerHTML="";var c=h("div","card"),b=h("button","btn","Begin the birthday adventure");
+ c.append(h("div","big a1","🌷"),h("h2","","Happy Birthday, "+N+"!"),h("p","","Today you turn 21, so I made you a little adventure: 10 small levels, 10 small surprises and one special ending. Take your time and enjoy it. Ready?"),b);app.append(c);b.onclick=function(){play(0)}}
+
+/* ===== grand finale ===== */
+function finale(){app.innerHTML="";var cd=function(){return h("div","cdl",'<s></s>')};
+ var hd=h("div","card");hd.append(h("div","bq","🌹🌸🌷"),h("h1","","Happy 21st Birthday, "+N+"! 🎂"),h("p","sub","You completed all 10 levels. Here’s everything you unlocked."));
+ var bq=h("div","card");bq.append(h("div","bq","<b>💐</b>🌿 🌹 🌸 🌷 🌿"),h("h2","","A bouquet for you"),h("p","",N+", these flowers are your birthday gift. Wishing you a year as beautiful and bright as this bouquet."));
+ var ck=h("div","card"),cr=h("div","row");for(var i=0;i<5;i++)cr.append(cd());ck.append(cr,h("div","big a1","🎂"),h("h2","","Make it a sweet one"),h("p","","Cake, candles and a wish: that’s all a birthday really needs. Enjoy every bite!"));
+ app.append(hd,bq,ck);
+ if(CFG.photos.length){var gc=h("div","card"),g=h("div","gal");CFG.photos.forEach(function(p,i){var f=h("div","fr");f.style.animationDelay=(i*.25)+"s";f.innerHTML='<img src="'+p.src+'" alt="" loading="lazy"><p>'+(p.cap||"")+'</p>';g.append(f)});gc.append(h("h2","","Beautiful moments"),g);app.append(gc)}
+ var lc=h("div","card"),env=h("div","env",'<div class="lt">💌</div><div class="pk"></div><div class="flap"></div>'),sl=h("button","seal","💌");env.append(sl);
+ lc.append(h("h2","","One last surprise"),env,h("p","sub","Tap the envelope to open your letter"));app.append(lc);
+ sl.onclick=function(){env.classList.add("open");rain(["🌸","💗","🌹","✨"],30);setTimeout(function(){env.remove();var l=h("div","ltr","<b>Dear "+N+",</b><br><br>"+CFG.letter.join("<br><br>")+"<br><br>With best wishes,<br><b>"+CFG.from+" ❤️</b>");lc.append(l);l.scrollIntoView({behavior:"smooth",block:"center"})},1900)};
+ rain(["🌸","🌹","🎉","💗","✨"],40);var iv=setInterval(function(){rain(["🌸","🌹","💗"],12)},900);setTimeout(function(){clearInterval(iv)},5000);window.scrollTo(0,0)}
+
+intro();
+</script>
+</body>
+</html>
